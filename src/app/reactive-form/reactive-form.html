@@ -1,0 +1,49 @@
+<p>Formulario Reactive</p>
+
+<p>
+    <button (click)="preencherFomulario()">Preenchar Formulário</button>
+</p>
+
+<form [formGroup]="profileForm" (ngSubmit)="submitForm()">
+
+    <label for="name">Nome</label>
+    <input type="text" id="name" formControlName="name" placeholder="*">
+
+    <label for="cpf">CPF</label>
+    <input type="text" id="name" formControlName="cpf" placeholder="*">
+
+    <div formGroupName="address" class="campoLabel">
+        <h3>Endereço</h3>
+
+        <label for="state">Estado<span class="obrigatorio"></span></label>
+        <input type="text" formControlName="state" placeholder="*">
+
+        <label for="city">Cidade<span class="obrigatorio"></span></label>
+        <input type="text" formControlName="city" placeholder="*">
+
+        <label for="street">Rua<span class="obrigatorio"></span></label>
+        <input type="text" formControlName="street" placeholder="*">
+
+        <label for="zip">CEP<span class="obrigatorio"></span></label>
+        <input type="text" formControlName="zip" placeholder="*">
+    </div>
+
+    <div formArrayName="nicknames">
+
+        <h3>Apelidos</h3>
+
+        @for (apelido of apelido.controls; track $index) {
+        <div class="campo-apelido">
+            <label [for]="'apelido-' + $index">Apelido {{$index+1}}:</label>                
+            <input type="text" [id]="'apelido-' + $index" [formControlName]="$index">
+        </div>
+        }
+
+        <button type="button" (click)="adicionarApelido()">Adicionar Apelido</button>
+    </div>
+
+
+    <button type="submit" class="botao Verde" [disabled]="!profileForm.valid">Salvar</button>
+</form>
+
+<p>seu nome é {{profileForm.controls.name.value}}</p>

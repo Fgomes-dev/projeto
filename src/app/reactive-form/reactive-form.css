@@ -1,0 +1,44 @@
+:host {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: baseline;
+}
+
+form div {
+     display: flex;
+     flex-direction: column;
+     
+}
+
+.botaoVerde {
+    color: rgb(32, 189, 32);
+    border-radius: 45px;
+    padding: 5px;
+    margin-top: 17px;
+    align-self: center;
+    
+    
+
+}
+
+input::placeholder{
+    content: "*";
+    color: red;
+    font-weight: bold;
+    text-align: right;
+}
+
+input[type=text] {
+
+    height: 26px;
+    border-radius: 15px;
+    border: 1px solid #b8b8b8;
+    margin-bottom: 5px;
+    padding: 0 15px;
+
+}

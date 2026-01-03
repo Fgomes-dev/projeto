@@ -1,0 +1,12 @@
+<h2>Lista de clientes</h2>
+
+@for (customer of customers; track customer.id) {
+  <div>
+    {{customer.nome}} 
+    <a [routerLink]="['/customer', customer.id]">Ver detalhes</a>
+  </div>
+} @empty {
+  <p>Nenhum cliente encontrado.</p>
+}
+
+

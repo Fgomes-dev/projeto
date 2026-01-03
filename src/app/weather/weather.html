@@ -1,0 +1,27 @@
+<h2>Clima</h2>
+
+<div class="weather-container">
+  <form [formGroup]="locationsForm" (ngSubmit)="obterRegioes()">
+    <div class="search-box">
+      <label for="city">Cidade</label>
+      <input type="text" id="city" formControlName="city" placeholder="Ex: São paulo">
+      <button type="submit" class="btn-search" [disabled]="!locationsForm.valid">Buscar Localidade</button>
+    </div>
+  </form>
+
+  <div class="results-list" *ngIf="locations">
+    <div class="location-item" (click)="obterClima(location)" *ngFor="let location of locations">
+      <span class="city-name">{{location.name}}</span> - <span class="state-name">{{location.state}}</span>
+    </div>
+  </div>
+
+  <div class="weather-card" *ngIf="weatherData">
+    <h3>Clima em {{weatherData.name}}</h3>
+    <div class="weather-info">
+      <img [src]="'http://openweathermap.org/img/w/' + weatherData.weather[0].icon + '.png'" alt="Ícone do tempo">
+      <span class="temp">{{weatherData.main.temp}}°C</span>
+      <p class="desc">{{weatherData.weather[0].description}}</p>
+    </div>
+  </div>
+</div>
+

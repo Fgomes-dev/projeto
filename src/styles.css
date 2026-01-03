@@ -1,1 +1,36 @@
-/* You can add global styles to this file, and also import other style files */
+* {
+    color: rgb(0, 0, 0);
+}
+.buttom {
+    margin: 15px 0
+}
+.botao {
+    border:0;
+    margin: 9px 0;
+    padding: 05px;
+    border-radius: 45px;  
+    font-size: 14px;  
+}
+.botao:disabled {
+    background: gray;
+    cursor: default;
+}
+
+.vermelho {
+    background: red;
+    color: #fff;
+}
+
+.verde {
+    background: green;
+    color: #fff;
+}
+input[type=text],
+select {
+    height: 26px;
+    border-radius: 15px;
+    border: 1px solid #b8b8b8;
+    margin-bottom: 5px;
+    padding: 0 15px;
+
+}
